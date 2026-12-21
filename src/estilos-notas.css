@@ -1,0 +1,42 @@
+/* Notas, temporizador y metas. Solo variables de color del tema (claro/oscuro). */
+.campos { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.campos .ancho { grid-column: 1 / -1; }
+.campo { display: flex; flex-direction: column; gap: 4px; font-size: 0.85rem; font-weight: 600; color: var(--tinta-2); }
+.campo-texto { font-weight: 500; font-size: 0.8rem; }
+
+.chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.chip {
+  min-height: 44px; min-width: 44px; padding: 0 14px; border-radius: 999px;
+  border: 1px solid var(--linea); background: var(--tarjeta); color: var(--tinta);
+  font: inherit; font-weight: 700; cursor: pointer;
+}
+.chip[aria-pressed='true'] { background: var(--acento); color: var(--acento-tinta); border-color: var(--acento); }
+
+.prom { font-size: 2.4rem; font-weight: 800; letter-spacing: -0.03em; line-height: 1; }
+.prom.aprobado { color: var(--ok); }
+.prom.reprobado { color: var(--mal); }
+.nota-fila { align-items: center; }
+.nota-fila .valor { font-weight: 800; font-variant-numeric: tabular-nums; min-width: 2.6em; text-align: right; }
+
+.resultado { padding: 12px 14px; border-radius: 12px; background: var(--fondo); border: 1px solid var(--linea); }
+.resultado.ok { background: var(--ok-fondo); border-color: var(--ok); color: var(--tinta); font-weight: 400; }
+.resultado.mal { background: var(--mal-fondo); border-color: var(--mal); color: var(--tinta); }
+.resultado strong { font-size: 1.4rem; }
+
+.reloj {
+  font-size: 4.2rem; font-weight: 800; letter-spacing: -0.03em; line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+.fase { font-weight: 800; text-transform: uppercase; letter-spacing: 0.08em; font-size: 0.8rem; color: var(--acento); }
+.ronda { display: flex; gap: 8px; }
+.ronda i { width: 12px; height: 12px; border-radius: 50%; border: 2px solid var(--acento); display: block; }
+.ronda i.llena { background: var(--acento); }
+.aviso {
+  display: flex; align-items: center; justify-content: space-between; gap: 10px;
+  padding: 12px 14px; border-radius: 12px; background: var(--ok-fondo); border: 1px solid var(--ok); font-weight: 700;
+}
+.lista li.fila-dia { display: grid; grid-template-columns: 4.5em 1fr 3.2em; align-items: center; gap: 10px; }
+.fila-dia .min { text-align: right; font-variant-numeric: tabular-nums; font-weight: 700; }
+.enlaces { display: flex; gap: 8px; flex-wrap: wrap; }
+.check { flex-direction: row; align-items: center; min-height: 44px; gap: 10px; }
+.check input { width: 22px; min-height: 22px; height: 22px; padding: 0; }

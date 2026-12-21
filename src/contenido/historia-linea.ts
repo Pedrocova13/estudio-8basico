@@ -1,0 +1,21 @@
+/** Línea de tiempo: [año, hecho, ámbito]. Fechas de los hechos más conocidos; `c.` indica año aproximado. */
+export const LINEA: { anio: number; aprox?: boolean; hecho: string; ambito: 'Europa' | 'América' | 'Chile' | 'Ciencia' }[] = [
+  { anio: 1347, hecho: 'La peste negra llega a Europa y reduce gravemente su población.', ambito: 'Europa' },
+  { anio: 1450, aprox: true, hecho: 'Gutenberg perfecciona la imprenta de tipos móviles.', ambito: 'Europa' },
+  { anio: 1453, hecho: 'Los otomanos toman Constantinopla; termina el Imperio bizantino.', ambito: 'Europa' },
+  { anio: 1492, hecho: 'Cristóbal Colón llega a América por encargo de los Reyes Católicos.', ambito: 'América' },
+  { anio: 1494, hecho: 'Tratado de Tordesillas: Castilla y Portugal se reparten las nuevas tierras.', ambito: 'Europa' },
+  { anio: 1517, hecho: 'Martín Lutero publica sus 95 tesis: comienza la Reforma protestante.', ambito: 'Europa' },
+  { anio: 1521, hecho: 'Hernán Cortés conquista Tenochtitlan, capital mexica.', ambito: 'América' },
+  { anio: 1522, hecho: 'Termina la primera vuelta al mundo (expedición Magallanes–Elcano).', ambito: 'Europa' },
+  { anio: 1533, hecho: 'Francisco Pizarro captura al inca Atahualpa y cae el Tahuantinsuyo.', ambito: 'América' },
+  { anio: 1541, hecho: 'Pedro de Valdivia funda Santiago de la Nueva Extremadura.', ambito: 'Chile' },
+  { anio: 1543, hecho: 'Copérnico publica su teoría heliocéntrica.', ambito: 'Ciencia' },
+  { anio: 1545, hecho: 'Comienza el Concilio de Trento (Contrarreforma católica).', ambito: 'Europa' },
+  { anio: 1598, hecho: 'Desastre de Curalaba: los mapuche derrotan a Martín García Óñez de Loyola.', ambito: 'Chile' },
+  { anio: 1687, hecho: 'Newton publica los Principia, base de la física clásica.', ambito: 'Ciencia' },
+  { anio: 1776, hecho: 'Independencia de Estados Unidos.', ambito: 'América' },
+  { anio: 1789, hecho: 'Revolución Francesa: Declaración de los Derechos del Hombre y del Ciudadano.', ambito: 'Europa' },
+  { anio: 1810, hecho: 'Primera Junta Nacional de Gobierno en Chile (18 de septiembre).', ambito: 'Chile' },
+  { anio: 1818, hecho: 'Se proclama la Independencia de Chile (12 de febrero).', ambito: 'Chile' },
+];
