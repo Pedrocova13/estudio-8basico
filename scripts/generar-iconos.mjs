@@ -3,7 +3,7 @@
 import { writeFileSync, mkdirSync } from 'node:fs';
 import { deflateSync } from 'node:zlib';
 
-const FONDO = [0x24, 0x46, 0x6f];
+const FONDO = [0x0e, 0x74, 0x90];
 const BLANCO = [0xff, 0xff, 0xff];
 
 // Libro abierto, en un lienzo de 100 x 100.

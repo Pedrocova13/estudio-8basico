@@ -32,7 +32,7 @@ function descargarTexto(nombre: string, texto: string, tipo: string) {
 /* ---------- Apariencia y accesibilidad ---------- */
 
 const PALETAS: { id: Ajustes['paleta']; nombre: string; color: string }[] = [
-  { id: 'cuaderno', nombre: 'Cuaderno', color: '#2748a8' },
+  { id: 'cuaderno', nombre: 'Cuaderno', color: '#0e7490' },
   { id: 'oceano', nombre: 'Océano', color: '#0b64a0' },
   { id: 'bosque', nombre: 'Bosque', color: '#2b7337' },
   { id: 'atardecer', nombre: 'Atardecer', color: '#ad3b1a' },

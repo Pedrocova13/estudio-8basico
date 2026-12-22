@@ -11,9 +11,9 @@ export function paginaLogin(clientId: string, aviso = ''): string {
 <html lang="es-CL"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Estudio 8° · Entrar</title><meta name="robots" content="noindex">
 <style>
-body{margin:0;min-height:100vh;display:grid;place-items:center;background:#f6f1e4;color:#1d2433;font:1rem/1.5 system-ui,'Segoe UI',sans-serif}
-main{background:#fffdf6;border:1.5px solid #e2dac2;border-radius:18px;padding:28px 24px;max-width:340px;margin:16px;text-align:center}
-h1{font-size:1.5rem;margin:0 0 6px;font-family:Georgia,serif}p{margin:0 0 16px;color:#565b6b}
+body{margin:0;min-height:100vh;display:grid;place-items:center;background:#eef1f0;color:#11181c;font:1rem/1.5 system-ui,'Segoe UI',sans-serif}
+main{background:#fff;border:1.5px solid #d5dcdc;border-radius:18px;padding:28px 24px;max-width:340px;margin:16px;text-align:center}
+h1{font-size:1.5rem;margin:0 0 6px;font-family:Georgia,serif}p{margin:0 0 16px;color:#55626a}
 .aviso{color:#8a2c0d}#error{color:#8a2c0d;margin-top:14px;min-height:1.5em}
 .g_id_signin{display:flex;justify-content:center}
 </style></head><body><main>

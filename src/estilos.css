@@ -1,44 +1,44 @@
 :root {
-  /* Papel de cuaderno, tinta de lápiz pasta y marcador amarillo. */
-  --fondo: #f6f1e4;
-  --tarjeta: #fffdf6;
-  --tinta: #1b2236;
-  --tinta-2: #565b6b;
-  --linea: #e3dac2;
-  --regla: #ece4cf;
-  --acento: #2748a8;
+  /* Papel frío, tinta casi negra, acento verde azulado y marcador rosa. */
+  --fondo: #eef1f0;
+  --tarjeta: #ffffff;
+  --tinta: #11181c;
+  --tinta-2: #55626a;
+  --linea: #d5dcdc;
+  --regla: #e3e9e8;
+  --acento: #0e7490;
   --acento-tinta: #ffffff;
-  --marcador: #ffd84d;
-  --marcador-tinta: #1b2236;
-  --llama: #d9481f;
-  --ok: #23703f;
-  --ok-fondo: #e1f1e4;
-  --mal: #b3372d;
-  --mal-fondo: #fae4e0;
-  --sombra: 0 1px 1px rgba(27, 34, 54, 0.05), 0 6px 14px -8px rgba(27, 34, 54, 0.22);
+  --marcador: #ffc2d4;
+  --marcador-tinta: #3b1424;
+  --llama: #e2531f;
+  --ok: #1f7a3d;
+  --ok-fondo: #dff3e5;
+  --mal: #b42318;
+  --mal-fondo: #fde7e4;
+  --sombra: 0 1px 1px rgba(17, 24, 28, 0.05), 0 6px 14px -8px rgba(17, 24, 28, 0.2);
   --radio: 18px;
   --serif: 'Fraunces Variable', 'Iowan Old Style', 'Palatino Linotype', Palatino, 'Book Antiqua', Georgia, serif;
   --mano: 'Caveat', 'Segoe Print', 'Bradley Hand', 'Comic Sans MS', 'Chalkboard SE', cursive;
   --salida: cubic-bezier(0.16, 1, 0.3, 1);
   color-scheme: light;
 }
-/* Pizarra: verde oscuro, tiza y el mismo marcador. */
+/* Noche: gris azulado, tinta clara y el mismo marcador en rosa suave. */
 :root[data-tema='oscuro'] {
-  --fondo: #121c1b;
-  --tarjeta: #1a2826;
-  --tinta: #f2eee2;
-  --tinta-2: #aeb9b3;
-  --linea: #2d3f3b;
-  --regla: #223330;
-  --acento: #ffd84d;
-  --acento-tinta: #1b2236;
-  --marcador: #ffd84d;
-  --marcador-tinta: #1b2236;
+  --fondo: #0e1417;
+  --tarjeta: #162025;
+  --tinta: #e9f0f2;
+  --tinta-2: #9fb0b7;
+  --linea: #27363d;
+  --regla: #1e2b31;
+  --acento: #5cc8e0;
+  --acento-tinta: #04222b;
+  --marcador: #f3a6c0;
+  --marcador-tinta: #2b0f1b;
   --llama: #ff8a5c;
   --ok: #7fd6a0;
-  --ok-fondo: #1c3a2b;
+  --ok-fondo: #17352a;
   --mal: #ff9c8f;
-  --mal-fondo: #3d2623;
+  --mal-fondo: #3d2321;
   --sombra: 0 1px 1px rgba(0, 0, 0, 0.3), 0 8px 16px -10px rgba(0, 0, 0, 0.6);
   color-scheme: dark;
 }

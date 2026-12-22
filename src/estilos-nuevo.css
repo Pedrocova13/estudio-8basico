@@ -11,8 +11,8 @@
 /* ---------- Accesibilidad ---------- */
 html[data-texto='1'] { font-size: 112.5%; }
 html[data-texto='2'] { font-size: 125%; }
-html[data-contraste='si'] { --tinta: #000; --tinta-2: #2a2a2a; --linea: #6b6b6b; --regla: #bcbcbc; --acento: #0a2a8a; }
-html[data-contraste='si'][data-tema='oscuro'] { --tinta: #fff; --tinta-2: #e6e6e6; --linea: #9a9a9a; --regla: #555; --acento: #ffe066; }
+html[data-contraste='si'] { --tinta: #000; --tinta-2: #2a2a2a; --linea: #6b6b6b; --regla: #bcbcbc; --acento: #064a5f; }
+html[data-contraste='si'][data-tema='oscuro'] { --tinta: #fff; --tinta-2: #e6e6e6; --linea: #9a9a9a; --regla: #555; --acento: #8fe3f5; }
 html[data-contraste='si'] .tarjeta, html[data-contraste='si'] .hoja { border-width: 2.5px; }
 html[data-lectura='si'] .resumen p { font-size: 1.22rem; line-height: 1.85; max-width: 62ch; }
 html[data-lectura='si'] .resumen .vineta { padding-left: 1.4em; }
