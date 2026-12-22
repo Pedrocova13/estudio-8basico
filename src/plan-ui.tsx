@@ -2,6 +2,7 @@ import { Icono } from './ui.tsx';
 import { alternarBloque, empezarBloque } from './estado.ts';
 import { claveBloque, TOPE_DIA, type Bloque, type DiaPlan } from './lib/semana.ts';
 import { hhmm } from './lib/tope.ts';
+import { colorDe } from './lib/asignaturas.ts';
 import { fechaCorta, lunesDe, sumarDias } from './lib/fechas.ts';
 import { totalDia } from './lib/estudio.ts';
 import type { Datos } from './tipos.ts';
@@ -29,7 +30,7 @@ export function BloquesDia({ dia, d, hoy }: { dia: DiaPlan; d: Datos; hoy: strin
         const clave = claveBloque(dia.fecha, b);
         const hecho = d.bloquesHechos.includes(clave);
         return (
-          <li key={b.id} className={`bloque${hecho ? ' hecho' : ''}`} style={{ ['--i' as string]: i }}>
+          <li key={b.id} className={`bloque${hecho ? ' hecho' : ''}`} style={{ ['--i' as string]: i, ...(b.asig ? { ['--c' as string]: colorDe(b.asig) } : {}) }}>
             <button
               type="button"
               className="casilla"

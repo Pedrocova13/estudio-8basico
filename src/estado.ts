@@ -79,7 +79,7 @@ export function actualizar(fn: (d: Datos) => Datos) {
   }
   document.documentElement.dataset.tema = datos.tema === 'oscuro' ? 'oscuro' : '';
   aplicarAjustes(datos);
-  document.querySelector('meta[name="theme-color"]')?.setAttribute('content', datos.tema === 'oscuro' ? '#0e1417' : '#eef1f0');
+  document.querySelector('meta[name="theme-color"]')?.setAttribute('content', datos.tema === 'oscuro' ? '#0a1311' : '#dcf0ec');
   armarTemporizador();
   oyentes.forEach((o) => o());
 }
