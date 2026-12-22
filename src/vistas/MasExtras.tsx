@@ -33,9 +33,9 @@ function descargarTexto(nombre: string, texto: string, tipo: string) {
 
 const PALETAS: { id: Ajustes['paleta']; nombre: string; color: string }[] = [
   { id: 'cuaderno', nombre: 'Cuaderno', color: '#0e7490' },
-  { id: 'oceano', nombre: 'Océano', color: '#0b64a0' },
-  { id: 'bosque', nombre: 'Bosque', color: '#2b7337' },
-  { id: 'atardecer', nombre: 'Atardecer', color: '#ad3b1a' },
+  { id: 'oceano', nombre: 'Océano', color: '#1b5fa8' },
+  { id: 'bosque', nombre: 'Bosque', color: '#2f6f4e' },
+  { id: 'atardecer', nombre: 'Atardecer', color: '#a3306b' },
 ];
 
 export function AjustesVisuales() {

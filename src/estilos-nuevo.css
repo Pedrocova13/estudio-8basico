@@ -1,12 +1,12 @@
 /* Paletas, accesibilidad, transiciones y piezas nuevas. */
 
 /* ---------- Paletas (cambian el color del cuaderno) ---------- */
-:root[data-paleta='oceano'] { --fondo: #e9f1f6; --tarjeta: #f8fcff; --tinta: #10243a; --tinta-2: #4a5f75; --linea: #cde0ec; --regla: #d9e8f1; --acento: #0b64a0; --marcador: #7fd1ff; --marcador-tinta: #0c2b44; }
-:root[data-paleta='bosque'] { --fondo: #edf2e6; --tarjeta: #fbfdf6; --tinta: #1b2b1b; --tinta-2: #55664f; --linea: #d3dfc5; --regla: #e0e9d4; --acento: #2b7337; --marcador: #c6e26b; --marcador-tinta: #1b2b1b; }
-:root[data-paleta='atardecer'] { --fondo: #f8ebe4; --tarjeta: #fffaf6; --tinta: #3a1f2b; --tinta-2: #75545f; --linea: #ecd2c6; --regla: #f1ded4; --acento: #ad3b1a; --marcador: #ffb86b; --marcador-tinta: #3a1f2b; }
-:root[data-tema='oscuro'][data-paleta='oceano'] { --fondo: #0e1a25; --tarjeta: #16273a; --linea: #243a52; --regla: #1c3045; --acento: #7fd1ff; --marcador: #7fd1ff; --marcador-tinta: #0c2b44; --tinta: #eaf3fa; --tinta-2: #a7bacb; }
-:root[data-tema='oscuro'][data-paleta='bosque'] { --fondo: #10190f; --tarjeta: #19271a; --linea: #2a3d2b; --regla: #213322; --acento: #c6e26b; --marcador: #c6e26b; --marcador-tinta: #1b2b1b; --tinta: #eef5e3; --tinta-2: #afbea6; }
-:root[data-tema='oscuro'][data-paleta='atardecer'] { --fondo: #1f1318; --tarjeta: #2b1c23; --linea: #46303a; --regla: #382631; --acento: #ffb86b; --marcador: #ffb86b; --marcador-tinta: #3a1f2b; --tinta: #fbeee6; --tinta-2: #c9aeb6; }
+:root[data-paleta='oceano'] { --fondo: #eaf0f5; --tarjeta: #ffffff; --tinta: #0f1d2b; --tinta-2: #51657a; --linea: #d0dce6; --regla: #dfe8ef; --acento: #1b5fa8; --marcador: #ffb870; --marcador-tinta: #3a1d05; }
+:root[data-paleta='bosque'] { --fondo: #eef2ee; --tarjeta: #ffffff; --tinta: #14201a; --tinta-2: #55665c; --linea: #d4ddd6; --regla: #e2e9e4; --acento: #2f6f4e; --marcador: #d9ec7a; --marcador-tinta: #1a2308; }
+:root[data-paleta='atardecer'] { --fondo: #f3eeef; --tarjeta: #ffffff; --tinta: #26141c; --tinta-2: #6b5560; --linea: #e2d6da; --regla: #ece3e6; --acento: #a3306b; --marcador: #ffd27a; --marcador-tinta: #3a2405; }
+:root[data-tema='oscuro'][data-paleta='oceano'] { --fondo: #0b141d; --tarjeta: #132130; --linea: #22364a; --regla: #1a2c3d; --acento: #78b7f0; --marcador: #f7b676; --marcador-tinta: #2e1704; --tinta: #e8f0f7; --tinta-2: #9db2c4; }
+:root[data-tema='oscuro'][data-paleta='bosque'] { --fondo: #0d1511; --tarjeta: #15221b; --linea: #263a2f; --regla: #1d2e25; --acento: #9bd66f; --marcador: #d9ec7a; --marcador-tinta: #1a2308; --tinta: #e8f2ea; --tinta-2: #9db3a4; }
+:root[data-tema='oscuro'][data-paleta='atardecer'] { --fondo: #170f14; --tarjeta: #22161d; --linea: #3d2a34; --regla: #2f1f27; --acento: #f08ab8; --marcador: #ffd27a; --marcador-tinta: #3a2405; --tinta: #f6e9ee; --tinta-2: #bfa3ae; }
 
 /* ---------- Accesibilidad ---------- */
 html[data-texto='1'] { font-size: 112.5%; }
