@@ -1,0 +1,224 @@
+/* Capa de diseño «útiles escolares»: tinta negra, resaltador, corrector y papel.
+   Contornos de tinta, sombras duras, subrayados a marcador y notas a mano. Va al final. */
+
+:root {
+  --serif: 'Bricolage Grotesque Variable', 'Bricolage Grotesque', 'Segoe UI Variable Display', 'Segoe UI', system-ui, sans-serif;
+  --contorno: var(--tinta);
+  --radio: 10px;
+  --sombra: 3px 3px 0 var(--contorno);
+  --boton: var(--tinta);
+  --boton-tinta: var(--tarjeta);
+  --boton-sombra: var(--acento);
+}
+:root[data-tema='oscuro'] {
+  --contorno: color-mix(in srgb, var(--tinta) 55%, var(--fondo));
+  --boton: var(--tinta);
+  --boton-tinta: var(--fondo);
+}
+
+/* ---------- Paleta por defecto: papel gris cálido, tinta, tomate y resaltador ---------- */
+:root:not([data-paleta]), :root[data-paleta=''] {
+  --fondo: #e9e7e0;
+  --tarjeta: #fbfaf7;
+  --tinta: #141414;
+  --tinta-2: #55524b;
+  --linea: #c9c5ba;
+  --regla: #c5d3e0;
+  --acento: #c4300f;
+  --acento-tinta: #ffffff;
+  --marcador: #ffe14d;
+  --marcador-tinta: #141414;
+  --sol: #f2b01e;
+  --sol-tinta: #141414;
+  --llama: #c4300f;
+  --ok: #1d7a43;
+  --ok-fondo: #dcefdf;
+  --mal: #b3121f;
+  --mal-fondo: #fadcd9;
+}
+:root[data-tema='oscuro']:is(:not([data-paleta]), [data-paleta='']) {
+  --fondo: #141311;
+  --tarjeta: #1e1c19;
+  --tinta: #f1ede3;
+  --tinta-2: #aaa497;
+  --linea: #38352f;
+  --regla: #2a3340;
+  --acento: #ff7a55;
+  --acento-tinta: #141311;
+  --marcador: #ffe14d;
+  --marcador-tinta: #141414;
+  --sol: #f2b01e;
+  --ok: #6fd391;
+  --ok-fondo: #1b3324;
+  --mal: #ff8f86;
+  --mal-fondo: #3d2220;
+}
+
+/* ---------- Papel ---------- */
+body {
+  font-family: 'Atkinson Hyperlegible', 'Segoe UI', system-ui, sans-serif; font-weight: 400;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .07 0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+strong, b { font-weight: 700; }
+
+/* ---------- Títulos: grandes, apretados, con una nota a mano ---------- */
+h1, h2, .gigante, .bloque-min, .barra-bloque-reloj, .linea-tiempo .anio, .nivel strong { font-family: var(--serif); letter-spacing: -0.025em; }
+.cabecera h1 { font-size: clamp(2.3rem, 9vw, 3rem); font-weight: 800; line-height: 1; letter-spacing: -0.035em; }
+.tarjeta h2, .hoja-cab h2 { font-weight: 800; letter-spacing: -0.02em; }
+.sub { font-family: var(--mano); font-size: 1.6rem; line-height: 1; color: var(--acento); transform: rotate(-1.5deg); transform-origin: left; margin-top: -4px; }
+.sub::first-letter { text-transform: none; }
+.mini, .nota-texto { font-weight: 400; }
+
+/* ---------- Botones: tinta negra con sombra de color ---------- */
+.btn {
+  background: var(--boton); color: var(--boton-tinta); border: 2px solid var(--contorno); border-radius: 10px;
+  min-height: 46px; padding: 0 18px; font-weight: 700; letter-spacing: 0;
+  box-shadow: 3px 3px 0 var(--boton-sombra);
+}
+.btn:hover { transform: translate(-1px, -1px); box-shadow: 4px 4px 0 var(--boton-sombra); }
+.btn:active { transform: translate(3px, 3px); box-shadow: 0 0 0 var(--boton-sombra); }
+.btn.secundario, :root[data-tema='oscuro'] .btn.secundario { background: var(--tarjeta); color: var(--tinta); border: 2px solid var(--contorno); box-shadow: 3px 3px 0 var(--contorno); }
+.btn.secundario:hover { background: var(--marcador); color: var(--marcador-tinta); border-color: var(--marcador-tinta); box-shadow: 4px 4px 0 var(--contorno); }
+.btn.secundario:active { box-shadow: 0 0 0 var(--contorno); }
+.btn.peligro { background: var(--tarjeta); color: var(--mal); border: 2px solid var(--mal); box-shadow: 3px 3px 0 var(--mal); }
+.btn.chico { min-height: 38px; padding: 0 12px; border-radius: 9px; font-size: 0.9rem; }
+.btn-texto { color: var(--acento); text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 3px; }
+
+/* ---------- Tarjetas: contorno de tinta y sombra dura ---------- */
+.tarjeta { background: var(--tarjeta); border: 2px solid var(--contorno); border-radius: 10px; box-shadow: var(--sombra); }
+.tarjeta.destacada { border-color: var(--acento); box-shadow: 3px 3px 0 var(--acento); }
+.tarjeta.enlace { transition: transform 0.15s var(--salida), box-shadow 0.15s var(--salida); }
+.tarjeta.enlace:hover { transform: translate(-1px, -1px); box-shadow: 4px 4px 0 var(--contorno); }
+.tarjeta.enlace:active { transform: translate(3px, 3px); box-shadow: 0 0 0 var(--contorno); }
+.etiqueta { border-radius: 4px; border: 2px solid var(--contorno); background: var(--marcador); color: var(--marcador-tinta); }
+.chip { border-radius: 4px; border-width: 2px; }
+
+/* ---------- Hoy ---------- */
+/* El nivel: una pegatina torcida, no una barra de ancho completo. */
+.nivel {
+  align-self: flex-start; max-width: 94%; padding: 8px 18px 8px 8px; gap: 12px; border: 2px solid var(--contorno); border-radius: 999px;
+  background: var(--marcador); color: var(--marcador-tinta); box-shadow: 3px 3px 0 var(--contorno); transform: rotate(-1.2deg);
+}
+.nivel strong { font-size: 1.15rem; font-weight: 800; }
+.nivel .mini { color: var(--marcador-tinta); font-size: 0.78rem; }
+.nivel-num, :root[data-tema='oscuro'] .nivel-num { width: 46px; height: 46px; font-size: 1.5rem; font-weight: 800; background: var(--tinta); color: var(--tarjeta); box-shadow: none; }
+:root[data-tema='oscuro'] .nivel-num { color: var(--fondo); }
+.nivel .barra { background: rgba(20, 20, 20, 0.18); border: 0; height: 8px; }
+.nivel .barra span { background: var(--marcador-tinta); }
+.racha { border: 2px solid var(--contorno); border-radius: 999px; padding: 4px 12px; background: var(--tarjeta); font-weight: 700; box-shadow: 2px 2px 0 var(--contorno); }
+.racha.activa { background: var(--acento); color: var(--acento-tinta); }
+
+/* La hoja del día: es el cuaderno, sin caja encima. */
+.hoja { background-color: transparent; border: 0; box-shadow: none; border-radius: 0; padding: 6px 0 0; gap: 10px;
+  background-image: repeating-linear-gradient(to bottom, transparent 0 31px, var(--regla) 31px 32px); background-position: 0 6px; }
+.hoja-cab h2 { font-size: 1.9rem; line-height: 1; }
+.hoja-cuenta { font-family: var(--mano); font-size: 1.35rem; font-weight: 400; padding: 0; background: none; color: var(--acento); transform: rotate(-2deg); }
+.hoja .nota-texto { background: transparent; }
+.dia-prueba { border: 2px dashed var(--contorno); border-radius: 6px; background: var(--marcador); color: var(--marcador-tinta); }
+.aviso { border: 2px solid var(--contorno); border-radius: 6px; box-shadow: 3px 3px 0 var(--acento); background: var(--tarjeta); padding: 10px 14px; }
+
+/* Cada bloque es una línea del cuaderno con la asignatura subrayada a marcador. */
+.bloques { gap: 0; }
+.bloque {
+  grid-template-columns: 40px 1fr auto; margin-bottom: 0; padding: 12px 2px; background: transparent; border: 0; border-bottom: 2px dashed var(--contorno);
+  border-radius: 0; box-shadow: none; align-items: start;
+}
+.bloque:last-child { border-bottom: 0; }
+.bloque.hecho { background: transparent; }
+.casilla { width: 32px; height: 32px; border-radius: 6px; border: 2px solid var(--contorno); background: var(--tarjeta); margin-top: 2px; }
+.casilla:not(:disabled):hover { background: var(--marcador); transform: rotate(-4deg); }
+.casilla[aria-pressed='true'] { background: var(--ok); border-color: var(--contorno); color: #fff; transform: rotate(-3deg); }
+.bloque-titulo { font-weight: 700; font-size: 1.05rem; }
+.bloque-titulo svg { color: var(--tinta); }
+.bloque-detalle { font-size: 0.9rem; margin-top: 2px; }
+.bloque-min { font-size: 2rem; font-weight: 800; line-height: 0.9; }
+.bloque-min small { font-family: var(--mano); font-size: 1.05rem; color: var(--acento); font-weight: 400; }
+.bloque.hecho .bloque-titulo { text-decoration-color: var(--acento); }
+.empezar { margin-top: 6px; }
+.descanso { bottom: -13px; font-size: 1.05rem; color: var(--acento); }
+.descanso::before, .descanso::after { border-top: 2px solid var(--acento); width: 18px; transform: rotate(-3deg); }
+.sello { border-radius: 4px; border-width: 3px; }
+
+.cinta-pista { height: 16px; border: 2px solid var(--contorno); border-radius: 4px; background: var(--tarjeta); }
+.cinta-lleno { background: repeating-linear-gradient(135deg, var(--marcador) 0 8px, color-mix(in srgb, var(--marcador) 80%, #000) 8px 10px); border-radius: 0; }
+:root[data-tema='oscuro'] .cinta-lleno { background: repeating-linear-gradient(135deg, var(--marcador) 0 8px, color-mix(in srgb, var(--marcador) 80%, #000) 8px 10px); }
+.cinta.llena .cinta-lleno { background: var(--acento); }
+.meta-plan { background: var(--acento); }
+.barra, .progreso-sesion { height: 14px; border: 2px solid var(--contorno); border-radius: 4px; background: var(--tarjeta); }
+.barra span, .progreso-sesion span { border-radius: 0; background: var(--acento); }
+
+/* ---------- Estudiar: cada asignatura es un cuaderno distinto ---------- */
+.herramientas .fila { display: flex; flex-wrap: wrap; gap: 10px; }
+.herramientas .btn:first-child { flex: 1 1 100%; }
+.tarjetas-lista:has(.asig) { display: grid; grid-template-columns: 1fr 1fr; gap: 16px 14px; padding: 6px 2px 10px; }
+.tarjetas-lista:has(.asig) > li:nth-child(odd) .asig { transform: rotate(-1.1deg); }
+.tarjetas-lista:has(.asig) > li:nth-child(even) .asig { transform: rotate(0.9deg); margin-top: 10px; }
+.tarjetas-lista:has(.asig) > li:nth-child(3n) .asig { transform: rotate(-0.4deg); }
+.tarjeta.asig {
+  position: relative; min-height: 150px; justify-content: space-between; gap: 6px; padding: 14px 12px 12px 26px; color: var(--tinta);
+  background: var(--c); border: 2px solid var(--contorno); border-radius: 4px 10px 10px 4px; box-shadow: 4px 4px 0 var(--contorno);
+}
+/* Lomo con los agujeros de las espirales */
+.tarjeta.asig::before {
+  content: ''; position: absolute; left: 0; top: 0; bottom: 0; width: 14px; border-right: 2px solid var(--contorno); background:
+    radial-gradient(circle at 50% 14px, var(--fondo) 0 3px, transparent 3.5px) 0 0 / 100% 28px repeat-y, rgba(0, 0, 0, 0.18);
+}
+.tarjeta.asig strong {
+  align-self: flex-start; background: var(--tarjeta); color: var(--tinta); border: 2px solid var(--contorno); border-radius: 3px; padding: 3px 9px;
+  font-family: var(--serif); font-size: 1.1rem; font-weight: 800; line-height: 1.15; transform: rotate(-1.5deg); box-shadow: 2px 2px 0 var(--contorno);
+}
+.tarjeta.asig .mini { color: #fff; font-weight: 700; text-shadow: 0 1px 0 rgba(0, 0, 0, 0.45); }
+.tarjeta.asig .barra { background: var(--tarjeta); height: 12px; }
+.tarjeta.asig .barra span { background: var(--tinta) !important; }
+@media (max-width: 380px) { .tarjetas-lista:has(.asig) { grid-template-columns: 1fr; } }
+
+/* ---------- Progreso: tres pegatinas ---------- */
+.tarjeta.fila.reparto { flex-direction: row; flex-wrap: nowrap; gap: 12px; padding: 8px 4px 12px; background: transparent; border: 0; box-shadow: none; }
+.tarjeta.fila.reparto .dato { flex: 1; min-width: 0; padding: 12px 4px 10px; gap: 0; border: 2px solid var(--contorno); border-radius: 8px; box-shadow: 3px 3px 0 var(--contorno); background: var(--tarjeta); color: var(--tinta); }
+.tarjeta.fila.reparto .dato:nth-child(1) { transform: rotate(-2deg); background: var(--marcador); color: var(--marcador-tinta); }
+.tarjeta.fila.reparto .dato:nth-child(2) { transform: rotate(1.2deg); }
+.tarjeta.fila.reparto .dato:nth-child(3) { transform: rotate(-0.8deg); background: var(--acento); color: var(--acento-tinta); }
+.tarjeta.fila.reparto .dato strong { font-family: var(--serif); font-size: 2.4rem; font-weight: 800; line-height: 1; }
+.tarjeta.fila.reparto .dato .mini { color: inherit; font-family: var(--mano); font-size: 1.05rem; line-height: 1; margin-top: 2px; }
+
+/* ---------- Navegación inferior: la pestaña activa lleva marcador ---------- */
+.pestanas { background: var(--tarjeta); border-top: 2px solid var(--contorno); box-shadow: none; }
+.pestanas a { font-weight: 700; color: var(--tinta-2); }
+.pestanas a.activa { color: var(--tinta); }
+.pestanas a.activa span { background: var(--marcador); color: var(--marcador-tinta); border: 2px solid var(--contorno); border-radius: 6px; box-shadow: 2px 2px 0 var(--contorno); padding: 0 12px; transform: rotate(-2deg); }
+
+/* ---------- Respuestas del quiz y campos ---------- */
+.opcion { border: 2px solid var(--contorno); border-radius: 8px; box-shadow: 3px 3px 0 var(--contorno); background: var(--tarjeta); font-weight: 700; }
+.opcion:not(:disabled):hover { border-color: var(--contorno); background: color-mix(in srgb, var(--marcador) 35%, var(--tarjeta)); transform: translate(-1px, -1px); }
+.opcion:not(:disabled):active { transform: translate(3px, 3px); box-shadow: 0 0 0 var(--contorno); }
+.opcion .letra { border-radius: 4px; border: 2px solid var(--contorno); background: var(--tarjeta); }
+.opcion.elegida { background: var(--marcador); color: var(--marcador-tinta); border-color: var(--contorno); }
+.opcion.elegida .letra { background: var(--tarjeta); color: var(--tinta); border-color: var(--contorno); }
+.opcion.correcta { background: var(--ok-fondo); border-color: var(--ok); box-shadow: 3px 3px 0 var(--ok); }
+.opcion.incorrecta { background: var(--mal-fondo); border-color: var(--mal); box-shadow: 3px 3px 0 var(--mal); }
+.formulario input, .formulario select, .formulario textarea, textarea.campo, input.campo, select.campo, input, select, textarea { border: 2px solid var(--contorno); border-radius: 8px; background: var(--tarjeta); }
+:focus-visible { outline: 3px solid var(--acento); outline-offset: 2px; }
+.explicacion { border: 2px solid var(--contorno); border-radius: 8px; }
+.flash { border: 2px solid var(--contorno); border-radius: 10px; box-shadow: 4px 4px 0 var(--contorno); background: var(--c, var(--marcador)); color: var(--tinta); }
+.barra-bloque { border: 2px solid var(--contorno); border-radius: 12px; background: var(--tinta); box-shadow: 3px 3px 0 var(--acento); }
+:root[data-tema='oscuro'] .barra-bloque { background: var(--marcador); }
+
+::selection { background: var(--marcador); color: var(--marcador-tinta); }
+
+@media (prefers-reduced-motion: reduce) {
+  .btn, .tarjeta.enlace, .opcion, .casilla { transition: none; }
+  .btn:hover, .tarjeta.enlace:hover, .opcion:hover { transform: none; }
+}
+
+/* Subrayado a marcador con el color de la asignatura */
+.bloque-cuerpo { align-items: flex-start; }
+.bloque-titulo { padding: 0 4px; margin-left: -4px; background: linear-gradient(transparent 60%, color-mix(in srgb, var(--c, var(--marcador)) 42%, transparent) 60% 94%, transparent 94%); }
+.bloque.hecho .bloque-titulo { background: none; }
+
+body { font-family: var(--serif); font-weight: 400; }
+html[data-lectura='si'] body, html[data-contraste='si'] body { font-family: 'Atkinson Hyperlegible', 'Segoe UI', system-ui, sans-serif; }
+.bloque-titulo { display: inline; box-decoration-break: clone; -webkit-box-decoration-break: clone; }
+.bloque-titulo svg { display: inline; vertical-align: -2px; margin-right: 6px; }
+.bloque-cuerpo { display: block; }
+.bloque-detalle { display: block; }
+.nivel { width: fit-content; min-width: min(300px, 94%); max-width: min(94%, 440px); }
