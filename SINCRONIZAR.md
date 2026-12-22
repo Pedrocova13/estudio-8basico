@@ -41,3 +41,13 @@ Dicho de forma directa: **no usa la API oficial de Google Classroom** (pide crea
 - `parsearLineas` (lee el texto de la página) tiene pruebas con texto real de un Classroom de 7°B.
 - `extraer` (abre "Ver más" y lee la página) **no se ha probado en vivo**: Classroom dejó de cargar el "Trabajo de clase" durante el desarrollo. Probarlo con las clases de 8°B cuando existan y corregir lo que haga falta.
 - No se sabe cómo muestra Classroom las tareas ya entregadas; el parser ignora la etiqueta ("Tarea"/"Material") y usa el icono, para no perderlas.
+
+## Publicación y acceso (Cloudflare Pages: estudiopro8.pages.dev)
+
+- Publicar: `npm run build` y `npx wrangler pages deploy --branch main` (usa `wrangler.jsonc`, carpeta `dist` y `functions/`).
+- El acceso lo controla `functions/_middleware.ts`: solo entra quien inicia sesión con Google y tiene un correo de `CORREOS_PERMITIDOS`. Si falta `GOOGLE_CLIENT_ID`, `SESSION_SECRET` o `CORREOS_PERMITIDOS`, **no entra nadie**.
+- Variables (Cloudflare → Workers y Pages → estudiopro8 → Configuración, o `wrangler pages secret put NOMBRE --project-name estudiopro8`):
+  - `GOOGLE_CLIENT_ID`: ID de cliente OAuth «Aplicación web» de Google Cloud, con origen JavaScript autorizado `https://estudiopro8.pages.dev`.
+  - `CORREOS_PERMITIDOS`: dominios o correos separados por comas (ej. `alumno.csb.cl`).
+  - `SESSION_SECRET`: texto aleatorio largo (ya cargado).
+- Límite: el candado protege la primera descarga. Quien ya instaló la app puede abrirla sin conexión desde su copia local.
