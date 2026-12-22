@@ -43,11 +43,13 @@ export const onRequest = async (ctx: { request: Request; env: Env; next: () => P
     return new Response(null, { status: 303, headers: cabeceras({ location: '/', 'set-cookie': cookie('', 0) }) });
   }
 
+  if (url.pathname === '/privacidad.html' || url.pathname === '/privacidad') return ctx.next();
+
   const email = await verificar(leerCookie(request.headers.get('cookie'), COOKIE), secreto, Date.now());
   if (email) return ctx.next();
 
   if (request.method === 'GET' && (request.headers.get('accept') ?? '').includes('text/html')) {
-    return new Response(paginaLogin(secreto && permitidos ? clientId : ''), { status: 401, headers: cabeceras({ 'content-type': 'text/html; charset=utf-8', 'content-security-policy': CSP_LOGIN }) });
+    return new Response(paginaLogin(secreto && permitidos ? clientId : ''), { status: 200, headers: cabeceras({ 'content-type': 'text/html; charset=utf-8', 'content-security-policy': CSP_LOGIN }) });
   }
   return new Response('Inicia sesión', { status: 401, headers: cabeceras() });
 };
