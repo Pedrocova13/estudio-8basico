@@ -199,7 +199,7 @@ h1, h2, .gigante, .bloque-min, .barra-bloque-reloj, .linea-tiempo .anio, .nivel 
 .formulario input, .formulario select, .formulario textarea, textarea.campo, input.campo, select.campo, input, select, textarea { border: 2px solid var(--contorno); border-radius: 8px; background: var(--tarjeta); }
 :focus-visible { outline: 3px solid var(--acento); outline-offset: 2px; }
 .explicacion { border: 2px solid var(--contorno); border-radius: 8px; }
-.flash { border: 2px solid var(--contorno); border-radius: 10px; box-shadow: 4px 4px 0 var(--contorno); background: var(--c, var(--marcador)); color: var(--tinta); }
+.flash { border: 2px solid var(--contorno); border-radius: 10px; box-shadow: 4px 4px 0 var(--contorno); background: var(--tarjeta); color: var(--tinta); border-top: 14px solid var(--c, var(--marcador)); }
 .barra-bloque { border: 2px solid var(--contorno); border-radius: 12px; background: var(--tinta); box-shadow: 3px 3px 0 var(--acento); }
 :root[data-tema='oscuro'] .barra-bloque { background: var(--marcador); }
 
@@ -222,3 +222,44 @@ html[data-lectura='si'] body, html[data-contraste='si'] body { font-family: 'Atk
 .bloque-cuerpo { display: block; }
 .bloque-detalle { display: block; }
 .nivel { width: fit-content; min-width: min(300px, 94%); max-width: min(94%, 440px); }
+
+/* ---------- Pantallas anchas: menú a la izquierda, resumen a la derecha ---------- */
+.lateral { display: none; }
+@media (min-width: 1000px) {
+  .pestanas {
+    top: 0; right: auto; bottom: 0; width: 220px; flex-direction: column; justify-content: flex-start; gap: 6px;
+    padding: 92px 14px 20px; border-top: 0; border-right: 2px solid var(--contorno); background: var(--tarjeta);
+  }
+  .pestanas::before {
+    content: 'Estudio 8°'; position: absolute; top: 26px; left: 22px; font-family: var(--serif); font-size: 1.6rem; font-weight: 800; letter-spacing: -0.03em; color: var(--tinta);
+  }
+  .pestanas::after {
+    content: 'tu cuaderno de estudio'; position: absolute; top: 58px; left: 22px; font-family: var(--mano); font-size: 1.2rem; color: var(--acento); transform: rotate(-2deg); transform-origin: left;
+  }
+  .pestanas a { flex: none; max-width: none; flex-direction: row; justify-content: flex-start; gap: 12px; min-height: 48px; padding: 0 12px; border: 2px solid transparent; border-radius: 8px; font-size: 1rem; }
+  .pestanas a:hover { border-color: var(--contorno); }
+  .pestanas a.activa { background: var(--marcador); color: var(--marcador-tinta); border-color: var(--contorno); box-shadow: 3px 3px 0 var(--contorno); transform: rotate(-1deg); }
+  .pestanas a span, .pestanas a.activa span { padding: 0; background: none; border: 0; box-shadow: none; transform: none; color: inherit; }
+  .vista { margin-left: 220px; }
+  .barra-bloque { left: 236px; }
+}
+@media (min-width: 1200px) {
+  .vista { margin-right: 320px; }
+  .lateral {
+    display: flex; flex-direction: column; gap: 16px; position: fixed; top: 0; right: 0; bottom: 0; width: 320px; z-index: 5;
+    padding: 28px 20px; overflow-y: auto; border-left: 2px solid var(--contorno); background: color-mix(in srgb, var(--fondo) 70%, var(--tarjeta));
+  }
+  .lat-caja { background: var(--tarjeta); border: 2px solid var(--contorno); border-radius: 10px; box-shadow: 3px 3px 0 var(--contorno); padding: 14px 16px; display: flex; flex-direction: column; gap: 8px; }
+  .lat-caja:nth-child(2) { transform: rotate(0.6deg); }
+  .lat-caja h2 { font-size: 1.15rem; font-weight: 800; }
+  .lat-cifra { font-family: var(--serif); font-size: 2.6rem; font-weight: 800; line-height: 1; letter-spacing: -0.03em; }
+  .lat-cifra small { font-family: var(--mano); font-size: 1.2rem; font-weight: 400; color: var(--acento); letter-spacing: 0; }
+  .lat-barra { height: 14px; border: 2px solid var(--contorno); border-radius: 4px; background: var(--tarjeta); overflow: hidden; }
+  .lat-barra span { display: block; height: 100%; background: repeating-linear-gradient(135deg, var(--marcador) 0 8px, color-mix(in srgb, var(--marcador) 80%, #000) 8px 10px); }
+  .lat-fila { display: flex; align-items: center; gap: 8px; font-weight: 700; font-size: 0.95rem; }
+  .lat-enlace { color: var(--acento); text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 3px; }
+  .lat-lista { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 10px; }
+  .lat-lista li { border-left: 8px solid var(--c); padding-left: 10px; }
+  .lat-lista a { text-decoration: none; color: inherit; display: block; }
+  .lat-lista strong { display: block; }
+}

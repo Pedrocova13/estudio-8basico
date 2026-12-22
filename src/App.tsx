@@ -1,3 +1,4 @@
+import { PanelLateral, useAncha } from './PanelLateral.tsx';
 import { Suspense, lazy, useEffect } from 'react';
 import { Icono, Pantalla, useHoy, useRuta } from './ui.tsx';
 import { cargarClassroom, registrarTiempo, useDatos } from './estado.ts';
@@ -134,6 +135,7 @@ export function App() {
       vista = <Hoy />;
   }
 
+  const ancha = useAncha();
   const enSesion = (raiz === 'quiz' || raiz === 'tarjetas') && !bloqueado;
   return (
     <>
@@ -141,6 +143,7 @@ export function App() {
       <div className="vista" key={raiz ?? 'hoy'}>
         <Suspense fallback={<Cargando />}>{vista}</Suspense>
       </div>
+      {!enSesion && ancha && <PanelLateral />}
       <Recordatorios />
       <BarraBloque />
       {!enSesion && (
